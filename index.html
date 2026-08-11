@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Champions | Complejo Deportivo - Piura</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Reserva las mejores canchas de Fútbol 7, Pádel y Básquetbol en Piura. Complejo Deportivo Champions: iluminación LED premium, reserva online y el mejor ambiente deportivo.">
+    <meta name="keywords" content="complejo deportivo piura, reservar canchas piura, canchas de futbol piura, canchas de padel piura, champions piura, deportes piura">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="icon" href="img/LOGO DE CHAMPIONS.png " type="image/png">
+</head>
+<body class="dark-theme">
+    <!-- Glow Effect Cursor Follower -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Header / Navbar -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo-area">
+                <img src="img/logo en blanco.png" alt="Champions Complejo Deportivo" class="header-logo">
+            </a>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Nav Links -->
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                    <li><a href="#canchas" class="nav-link">Canchas</a></li>
+                    <li><a href="#calendario-seccion" class="nav-link">Calendario</a></li>
+                    <li><a href="#reservar" class="nav-link">Reservar</a></li>
+                    <li><a href="#mis-reservas" class="nav-link">Mis Reservas <span class="badge" id="reserveBadge">0</span></a></li>
+                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="inicio" class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content-wrapper">
+                <div class="hero-badge animate-fade-in">
+                    <i class="fa-solid fa-location-dot"></i> Piura, Perú
+                </div>
+                <h1 class="hero-title animate-slide-up">
+                    DONDE SE JUEGA COMO UN <span class="accent-text">CAMPEÓN</span>
+                </h1>
+                <p class="hero-description animate-slide-up-delay">
+                    Reserva canchas premium de Fútbol y Volleyball con iluminación LED, césped sintético de alta calidad y un ambiente deportivo inigualable. ¡Tu partido, tu momento!
+                </p>
+                <div class="hero-buttons animate-slide-up-delay-2">
+                    <a href="#reservar" class="btn btn-primary btn-lg">
+                        <i class="fa-regular fa-calendar-check"></i> Reservar Ahora
+                    </a>
+                    <a href="#canchas" class="btn btn-secondary btn-lg">
+                        Conocer Instalaciones
+                    </a>
+                </div>
+            </div>
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator">
+                <span class="mouse-scroll"></span>
+                <span>Explorar</span>
+            </div>
+        </section>
+
+        <!-- Canchas / Instalaciones Section -->
+        <section id="canchas" class="section canchas-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Nuestras Instalaciones</span>
+                    <h2 class="section-title">EQUIPAMIENTO DE ALTO NIVEL</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div class="canchas-grid">
+                    <!-- Cancha 1: Fútbol -->
+                    <div class="cancha-card" data-cancha="cancha1">
+                        <div class="cancha-img-wrapper">
+                            <img src="assets/cancha_futbol.jpg" alt="Cancha Sintética 1" class="cancha-img">
+                            <div class="cancha-badge">Cancha 1</div>
+                        </div>
+                        <div class="cancha-info">
+                            <span class="cancha-tag">Fútbol</span>
+                            <h3>Cancha Sintética 1</h3>
+                            <p>Césped sintético monofilamento de última generación, amortiguación óptima y sistema de iluminación LED de 200W para partidos nocturnos perfectos.</p>
+                            <ul class="cancha-specs">
+                                <li><i class="fa-solid fa-arrows-left-right"></i> 50m x 30m</li>
+                                <li><i class="fa-solid fa-lightbulb"></i> Iluminación LED Pro</li>
+                                <li><i class="fa-solid fa-user-group"></i> 14 jugadores max</li>
+                            </ul>
+                            <div class="cancha-footer">
+                                <span class="price-info">Desde <strong class="price">S/ 80</strong> / hora</span>
+                                <a href="#reservar" class="btn-card-action" onclick="selectCanchaForm('cancha1')">Reservar <i class="fa-solid fa-chevron-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cancha 2: Fútbol -->
+                    <div class="cancha-card" data-cancha="cancha2">
+                        <div class="cancha-img-wrapper">
+                            <img src="assets/cancha_futbol.jpg" alt="Cancha Sintética 2" class="cancha-img">
+                            <div class="cancha-badge">Cancha 2</div>
+                        </div>
+                        <div class="cancha-info">
+                            <span class="cancha-tag">Fútbol</span>
+                            <h3>Cancha Sintética 2</h3>
+                            <p>Césped sintético monofilamento de última generación, amortiguación óptima y sistema de iluminación LED de 200W para partidos nocturnos perfectos.</p>
+                            <ul class="cancha-specs">
+                                <li><i class="fa-solid fa-arrows-left-right"></i> 50m x 30m</li>
+                                <li><i class="fa-solid fa-lightbulb"></i> Iluminación LED Pro</li>
+                                <li><i class="fa-solid fa-user-group"></i> 14 jugadores max</li>
+                            </ul>
+                            <div class="cancha-footer">
+                                <span class="price-info">Desde <strong class="price">S/ 80</strong> / hora</span>
+                                <a href="#reservar" class="btn-card-action" onclick="selectCanchaForm('cancha2')">Reservar <i class="fa-solid fa-chevron-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cancha 3: Fútbol -->
+                    <div class="cancha-card" data-cancha="cancha3">
+                        <div class="cancha-img-wrapper">
+                            <img src="assets/cancha_futbol.jpg" alt="Cancha Sintética 3" class="cancha-img">
+                            <div class="cancha-badge">Cancha 3</div>
+                        </div>
+                        <div class="cancha-info">
+                            <span class="cancha-tag">Volleyball</span>
+                            <h3>Cancha Sintética 3</h3>
+                            <p>Césped sintético monofilamento de última generación, amortiguación óptima y sistema de iluminación LED de 200W para partidos nocturnos perfectos.</p>
+                            <ul class="cancha-specs">
+                                <li><i class="fa-solid fa-arrows-left-right"></i> 50m x 30m</li>
+                                <li><i class="fa-solid fa-lightbulb"></i> Iluminación LED Pro</li>
+                                <li><i class="fa-solid fa-user-group"></i> 14 jugadores max</li>
+                            </ul>
+                            <div class="cancha-footer">
+                                <span class="price-info">Desde <strong class="price">S/ 80</strong> / hora</span>
+                                <a href="#reservar" class="btn-card-action" onclick="selectCanchaForm('cancha3')">Reservar <i class="fa-solid fa-chevron-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendario Seccion (Visualización de disponibilidad) -->
+        <section id="calendario-seccion" class="section calendar-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Disponibilidad en Vivo</span>
+                    <h2 class="section-title">CALENDARIO DE OCUPACIÓN</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div class="calendar-layout">
+                    <!-- Selector de Cancha y Fecha para ver estado -->
+                    <div class="calendar-controls">
+                        <div class="control-group">
+                            <label for="calCanchaSelect">Selecciona una Instalación:</label>
+                            <select id="calCanchaSelect" class="form-select">
+                                <option value="cancha1" selected>Cancha Sintética 1</option>
+                                <option value="cancha2">Cancha Sintética 2</option>
+                                <option value="cancha3">Cancha Sintética 3</option>
+                            </select>
+                        </div>
+
+                        <!-- Mini Calendar Header -->
+                        <div class="calendar-month-picker">
+                            <button id="prevMonthBtn" class="btn-calendar-nav"><i class="fa-solid fa-chevron-left"></i></button>
+                            <h3 id="calendarMonthYear">Julio 2026</h3>
+                            <button id="nextMonthBtn" class="btn-calendar-nav"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+
+                        <!-- Calendar Grid -->
+                        <div class="calendar-days-grid">
+                            <div class="day-name">Do</div>
+                            <div class="day-name">Lu</div>
+                            <div class="day-name">Ma</div>
+                            <div class="day-name">Mi</div>
+                            <div class="day-name">Ju</div>
+                            <div class="day-name">Vi</div>
+                            <div class="day-name">Sá</div>
+                            <!-- Days will be generated by JS -->
+                            <div class="days-container" id="calendarDays"></div>
+                        </div>
+                    </div>
+
+                    <!-- Horarios del día seleccionado -->
+                    <div class="time-slots-container">
+                        <div class="slots-header">
+                            <h3 id="selectedDateTitle">Cargando fecha...</h3>
+                            <span class="legend-badge-wrapper">
+                                <span class="legend-badge available"><span class="dot"></span> Disponible</span>
+                                <span class="legend-badge busy"><span class="dot"></span> Reservado</span>
+                            </span>
+                        </div>
+                        <div class="slots-grid" id="slotsGrid">
+                            <!-- Slots generated by JS -->
+                        </div>
+                        <div class="calendar-quick-actions">
+                            <button class="btn btn-primary w-100" id="btnQuickReserve" disabled>
+                                Reservar Horario Seleccionado
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulario Reservar Section -->
+        <section id="reservar" class="section booking-section">
+            <div class="container container-medium">
+                <div class="section-header">
+                    <span class="subtitle">Reserva Tu Lugar</span>
+                    <h2 class="section-title">SISTEMA DE RESERVAS</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div class="booking-wizard">
+                    <!-- Progress Bar -->
+                    <div class="wizard-steps">
+                        <div class="wizard-step active" data-step="1">
+                            <span class="step-num">1</span>
+                            <span class="step-text">Fecha/Hora</span>
+                        </div>
+                        <div class="wizard-step" data-step="2">
+                            <span class="step-num">2</span>
+                            <span class="step-text">Tus Datos</span>
+                        </div>
+                        <div class="wizard-step" data-step="3">
+                            <span class="step-num">3</span>
+                            <span class="step-text">Confirmar</span>
+                        </div>
+                    </div>
+
+                    <form id="bookingForm" class="booking-form-element">
+                        <!-- Paso 1: Selección de Cancha, Fecha y Hora -->
+                        <div class="wizard-pane active" id="pane1">
+                            <h3 class="pane-title">Selecciona Cancha, Fecha y Horario</h3>
+                            <div class="pane-flex-layout">
+                                <div class="pane-datepicker-wrapper">
+                                    <label class="form-label" for="bookingCanchaSelect">Selecciona la Cancha:</label>
+                                    <select id="bookingCanchaSelect" class="form-select" style="margin-bottom: 20px;">
+                                        <option value="cancha1" selected>Cancha Sintética 1</option>
+                                        <option value="cancha2">Cancha Sintética 2</option>
+                                        <option value="cancha3">Cancha Sintética 3</option>
+                                    </select>
+
+                                    <label class="form-label" for="bookingDateInput">Fecha del partido:</label>
+                                    <input type="date" id="bookingDateInput" class="form-control" required>
+                                    <div class="date-shortcuts">
+                                        <button type="button" class="btn-shortcut" id="btnToday">Hoy</button>
+                                        <button type="button" class="btn-shortcut" id="btnTomorrow">Mañana</button>
+                                    </div>
+                                </div>
+                                <div class="pane-timepicker-wrapper">
+                                    <label class="form-label">Horas disponibles:</label>
+                                    <div class="booking-slots-grid" id="bookingSlotsGrid">
+                                        <!-- Will load times dynamically based on select date and court -->
+                                        <p class="placeholder-text">Por favor, selecciona una fecha primero.</p>
+                                    </div>
+                                    <div class="pricing-notice">
+                                        <i class="fa-solid fa-circle-info"></i>
+                                        <span>Tarifa diurna (7:00 AM – 6:30 PM): S/ 60 &nbsp;|&nbsp; Tarifa nocturna (6:30 PM en adelante): S/ 80</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pane-actions">
+                                <div></div>
+                                <button type="button" class="btn btn-primary btn-next" id="btnGotoStep2" disabled>Siguiente <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Paso 2: Datos del Cliente -->
+                        <div class="wizard-pane" id="pane2">
+                            <h3 class="pane-title">Completa tu información</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="clientName" class="form-label">Nombre Completo:</label>
+                                    <div class="input-icon-wrapper">
+                                        <i class="fa-regular fa-user"></i>
+                                        <input type="text" id="clientName" class="form-control" placeholder="Ej. Juan Pérez" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="clientPhone" class="form-label">Celular (WhatsApp):</label>
+                                    <div class="input-icon-wrapper">
+                                        <i class="fa-solid fa-mobile-screen-button"></i>
+                                        <input type="tel" id="clientPhone" class="form-control" placeholder="Ej. 987654321" required>
+                                    </div>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="clientEmail" class="form-label">Correo Electrónico:</label>
+                                    <div class="input-icon-wrapper">
+                                        <i class="fa-regular fa-envelope"></i>
+                                        <input type="email" id="clientEmail" class="form-control" placeholder="Ej. juan@correo.com" required>
+                                    </div>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="bookingNotes" class="form-label">Notas Adicionales (Opcional):</label>
+                                    <textarea id="bookingNotes" rows="3" class="form-control" placeholder="¿Necesitas chalecos, pelota adicional o tienes alguna duda?"></textarea>
+                                </div>
+                            </div>
+                            <div class="pane-actions">
+                                <button type="button" class="btn btn-secondary btn-prev"><i class="fa-solid fa-arrow-left"></i> Atrás</button>
+                                <button type="button" class="btn btn-primary btn-next" id="btnGotoStep3">Siguiente <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Paso 3: Resumen y Confirmación -->
+                        <div class="wizard-pane" id="pane3">
+                            <h3 class="pane-title">Verifica los detalles de tu Reserva</h3>
+                            <div class="booking-summary-card">
+                                <div class="summary-header">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    <h4>¡Todo listo para brillar!</h4>
+                                </div>
+                                <div class="summary-body">
+                                    <div class="summary-row">
+                                        <span class="label">Instalación:</span>
+                                        <span class="value" id="summaryCancha">Fútbol</span>
+                                    </div>
+                                    <div class="summary-row">
+                                        <span class="label">Fecha:</span>
+                                        <span class="value" id="summaryFecha">16/07/2026</span>
+                                    </div>
+                                    <div class="summary-row">
+                                        <span class="label">Horario:</span>
+                                        <span class="value" id="summaryHora">08:00 PM - 09:00 PM</span>
+                                    </div>
+                                    <div class="summary-row">
+                                        <span class="label">Nombre:</span>
+                                        <span class="value" id="summaryCliente">Juan Pérez</span>
+                                    </div>
+                                    <div class="summary-row">
+                                        <span class="label">Celular:</span>
+                                        <span class="value" id="summaryCelular">987654321</span>
+                                    </div>
+                                    <div class="divider-dashed"></div>
+                                    <div class="summary-row total-row">
+                                        <span class="label">Total a pagar:</span>
+                                        <span class="value price" id="summaryTotal">S/ 80.00</span>
+                                    </div>
+                                    <p class="summary-disclaimer">El pago se realiza en puerta antes de iniciar. Puedes cancelar sin costo hasta 2 horas antes de tu juego.</p>
+                                </div>
+                            </div>
+                            <div class="pane-actions">
+                                <button type="button" class="btn btn-secondary btn-prev"><i class="fa-solid fa-arrow-left"></i> Atrás</button>
+                                <button type="submit" class="btn btn-success" id="btnConfirmBooking">Confirmar Reserva <i class="fa-solid fa-circle-check"></i></button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Ticket digital generado post reserva (Oculto inicialmente) -->
+                    <div class="receipt-success-card" id="receiptCard" style="display: none;">
+                        <div class="ticket-header">
+                            <div class="success-icon">
+                                <i class="fa-solid fa-trophy animate-bounce"></i>
+                            </div>
+                            <h3>¡Reserva Confirmada!</h3>
+                            <p>Guarda este ticket para tu ingreso en portería.</p>
+                        </div>
+                        <div class="ticket-ticket">
+                            <div class="ticket-top">
+                                <span class="ticket-brand">CHAMPIONS PIURA</span>
+                                <span class="ticket-id" id="ticketCode">#CH-7362</span>
+                            </div>
+                            <div class="ticket-body">
+                                <div class="ticket-info-group">
+                                    <span class="lbl">Cancha</span>
+                                    <span class="val" id="ticketCancha">Fútbol</span>
+                                </div>
+                                <div class="ticket-info-group">
+                                    <span class="lbl">Fecha</span>
+                                    <span class="val" id="ticketDate">16 de Julio, 2026</span>
+                                </div>
+                                <div class="ticket-info-group">
+                                    <span class="lbl">Horario</span>
+                                    <span class="val" id="ticketTime">08:00 PM (1h)</span>
+                                </div>
+                                <div class="ticket-info-group">
+                                    <span class="lbl">Cliente</span>
+                                    <span class="val" id="ticketClient">Juan Pérez</span>
+                                </div>
+                                <div class="ticket-qrcode-section">
+                                    <div class="qr-mock">
+                                        <!-- Generated SVG for visual QR code look -->
+                                        <svg viewBox="0 0 100 100" width="100" height="100">
+                                            <rect width="100" height="100" fill="white"/>
+                                            <!-- Visual simulated QR modules -->
+                                            <rect x="10" y="10" width="20" height="20" fill="black"/>
+                                            <rect x="15" y="15" width="10" height="10" fill="white"/>
+                                            <rect x="70" y="10" width="20" height="20" fill="black"/>
+                                            <rect x="75" y="15" width="10" height="10" fill="white"/>
+                                            <rect x="10" y="70" width="20" height="20" fill="black"/>
+                                            <rect x="15" y="75" width="10" height="10" fill="white"/>
+                                            <rect x="35" y="35" width="15" height="15" fill="black"/>
+                                            <rect x="55" y="45" width="10" height="25" fill="black"/>
+                                            <rect x="40" y="65" width="20" height="10" fill="black"/>
+                                            <rect x="70" y="70" width="15" height="15" fill="black"/>
+                                        </svg>
+                                    </div>
+                                    <span class="qr-label">Escanea en recepción</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="receipt-actions">
+                            <button class="btn btn-secondary btn-md" onclick="window.print()"><i class="fa-solid fa-print"></i> Imprimir</button>
+                            <button class="btn btn-primary btn-md" onclick="resetBookingFlow()"><i class="fa-solid fa-rotate-right"></i> Nueva Reserva</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mis Reservas Section (LocalStorage display) -->
+        <section id="mis-reservas" class="section my-reservations-section bg-alt">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Tus Partidos Agendados</span>
+                    <h2 class="section-title">MIS RESERVAS</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div class="reservations-container">
+                    <div id="noReservations" class="empty-reservations">
+                        <i class="fa-regular fa-calendar-times"></i>
+                        <p>No tienes reservas registradas en este navegador.</p>
+                        <a href="#reservar" class="btn btn-primary">Reservar Cancha Ahora</a>
+                    </div>
+                    
+                    <div class="reservations-list" id="reservationsList" style="display: none;">
+                        <!-- List generated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ubicación / Contacto Section -->
+        <section id="contacto" class="section contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Contacto & Ubicación</span>
+                    <h2 class="section-title">¡TE ESPERAMOS EN PIURA!</h2>
+                    <div class="divider"></div>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Leaflet Interactive Map -->
+                    <div class="map-card-wrapper">
+                        <div id="championsMap" class="leaflet-map-element"></div>
+                        <div class="map-overlay-info">
+                            <h4><i class="fa-solid fa-compass animate-spin-slow"></i> Complejo Deportivo Champions</h4>
+                            <p>Av. Ramón Mujica s/n (Frente a la UDEP y cerca al Óvalo Cáceres), Piura, Perú.</p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Details Card -->
+                    <div class="contact-details-card">
+                        <h3>Información de Contacto</h3>
+                        <p class="contact-intro">Escríbenos o visítanos directamente. Estamos listos para armar tu pichanga o torneo.</p>
+                        
+                        <div class="contact-info-list">
+                            <div class="contact-info-item">
+                                <div class="icon-circle"><i class="fa-solid fa-phone"></i></div>
+                                <div class="text-group">
+                                    <span class="lbl">Teléfono Fijo</span>
+                                    <span class="val">(073) 308945</span>
+                                </div>
+                            </div>
+                            <div class="contact-info-item highlight">
+                                <div class="icon-circle"><i class="fa-brands fa-whatsapp"></i></div>
+                                <div class="text-group">
+                                    <span class="lbl">WhatsApp Reservas</span>
+                                    <span class="val">+51 995 934 591</span>
+                                </div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="icon-circle"><i class="fa-regular fa-clock"></i></div>
+                                <div class="text-group">
+                                    <span class="lbl">Horario de Atención</span>
+                                    <span class="val">Lunes a Domingo: 7:00 PM - 3:30 AM</span>
+                                </div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="icon-circle"><i class="fa-regular fa-envelope"></i></div>
+                                <div class="text-group">
+                                    <span class="lbl">Correo Electrónico</span>
+                                    <span class="val">reservas@championspiura.com</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-social-links">
+                            <a href="https://wa.me/51995934591?text=Hola%20Champions,%20quisiera%20consultar%20por%20disponibilidad%20de%20canchas." target="_blank" class="btn btn-whatsapp w-100">
+                                <i class="fa-brands fa-whatsapp"></i> Chatear por WhatsApp
+                            </a>
+                            <div class="social-icons-row">
+                                <a href="#" class="social-circle" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                                <a href="#" class="social-circle" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                <a href="#" class="social-circle" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-brand-column">
+                <a href="#" class="logo-area">
+                    <img src="img/logo en blanco.png" alt="Champions Complejo Deportivo" class="header-logo">
+                </a>
+                <p class="footer-desc">El complejo deportivo de mayor prestigio en Piura. Pasión, juego y competencia en un solo lugar.</p>
+            </div>
+            
+            <div class="footer-links-column">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#canchas">Nuestras Canchas</a></li>
+                    <li><a href="#calendario-seccion">Calendario</a></li>
+                    <li><a href="#reservar">Reservas Online</a></li>
+                    <li><a href="#contacto">Dónde Ubicarnos</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-safety-column">
+                <h4>Normas del Complejo</h4>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Uso de calzado adecuado (cocos/zapatillas de fútbol de salón).</li>
+                    <li><i class="fa-solid fa-check"></i> Estricta puntualidad en las reservas (10 min tolerancia).</li>
+                    <li><i class="fa-solid fa-check"></i> Hidratación permitida, botellas reciclables recomendadas.</li>
+                    <li><i class="fa-solid fa-check"></i> Cancelaciones o reprogramación con mínimo 2 horas de anticipación.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Champions Complejo Deportivo. Todos los derechos reservados. Ubicado en Piura, Perú.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet JS Map Engine -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
